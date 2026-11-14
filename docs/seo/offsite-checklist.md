@@ -1,5 +1,7 @@
 # Off-site SEO checklist — Untouch Destination
 
+> Domain/account setup below is historical. Follow [production-rollout.md](production-rollout.md) for the current domain and safe redirect order.
+
 Things that happen outside the code. Owner does most of these; each says who.
 
 ## 1. Domain migration (do first — everything below depends on the final URL)

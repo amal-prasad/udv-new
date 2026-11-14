@@ -103,6 +103,21 @@ export function Footer() {
               {link.label}
             </Link>
           ))}
+          <a
+            href="https://scorebadge.com/site/untouchdestination.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Untouch Destination's website report on Scorebadge"
+          >
+            {/* The provider renders the real scan status; never hardcode a score. */}
+            <img
+              src="https://scorebadge.com/badge/untouchdestination.com.svg"
+              alt="Untouch Destination website scan status on Scorebadge"
+              width={180}
+              height={22}
+              loading="lazy"
+            />
+          </a>
         </div>
         <p>
           © 2026 Untouch Destination. Based in Chandigarh, with trips across

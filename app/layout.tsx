@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/site-config";
 import { JsonLd } from "@/components/JsonLd";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -33,6 +34,17 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   applicationName: SITE.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
   openGraph: {
     type: "website",
     siteName: SITE.name,
@@ -70,6 +82,7 @@ export default function RootLayout({
     <html lang="en" className={cn(bricolage.variable, inter.variable, "font-sans", geist.variable)}>
       <body className="bg-night text-paper">
         <JsonLd data={TRAVEL_AGENCY} />
+        <GoogleAnalytics />
         <LoadingScreen />
         <SmoothScroll>
           <Navbar />

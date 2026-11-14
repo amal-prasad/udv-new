@@ -2,7 +2,8 @@
 // import these values.
 export const SITE = {
   name: "Untouch Destination",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://udv-new.vercel.app",
+  // Keep SEO identity independent of preview URLs and stale deployment env vars.
+  url: "https://untouchdestination.com",
   whatsappNumber: "918800888489",
   email: "untouchdestination001@gmail.com",
   instagramHandle: "@untouchdestination",
