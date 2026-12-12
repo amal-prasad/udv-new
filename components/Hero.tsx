@@ -39,7 +39,8 @@ export function Hero() {
           src={HERO_IMAGE}
           alt="Snow-capped Himalayan peaks above a pine-forested valley"
           fill
-          preload
+          loading="eager"
+          fetchPriority="high"
           quality={82}
           sizes="100vw"
           placeholder="blur"
@@ -60,12 +61,7 @@ export function Hero() {
         }}
       />
 
-      <motion.div
-        initial={reduceMotion ? undefined : { opacity: 0, y: 28, filter: "blur(10px)" }}
-        animate={reduceMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 flex min-h-[100svh] max-w-5xl flex-col justify-end gap-7 px-6 pb-16 pt-24 md:px-10 md:pb-32"
-      >
+      <div className="hero-rise relative z-10 flex min-h-[100svh] max-w-5xl flex-col justify-end gap-7 px-6 pb-16 pt-24 md:px-10 md:pb-32">
         <h1 className="font-display text-[clamp(2.25rem,8vw,3.25rem)] font-semibold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
           <span
             className="block bg-clip-text text-transparent"
@@ -100,7 +96,7 @@ export function Hero() {
             Plan a custom trip
           </Link>
         </div>
-      </motion.div>
+      </div>
 
     </section>
   );

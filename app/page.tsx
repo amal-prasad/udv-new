@@ -1,3 +1,4 @@
+import { optimizedSrc } from "@/lib/optimized-src";
 import { Hero } from "@/components/Hero";
 import { TripTypes } from "@/components/TripTypes";
 import { FeaturedItineraries } from "@/components/FeaturedItineraries";
@@ -36,7 +37,7 @@ const galleryItems = [
   { image: "/images/snow-peaks-pine-valley.jpg", text: "Memories" },
   // WebGL textures load via plain Image(), so size them through the image
   // optimizer by hand instead of pulling the 2048px originals.
-].map((item) => ({ ...item, image: `/_next/image?url=${encodeURIComponent(item.image)}&w=1080&q=75` }));
+].map((item) => ({ ...item, image: optimizedSrc(item.image, 1080) }));
 
 /**
  * Section order is the argument the page makes, in order:

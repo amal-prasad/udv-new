@@ -57,3 +57,10 @@
 - Page hero image `loading=eager` + `fetchPriority=high` (711eeb6).
 - `docs/seo/offsite-checklist.md`: domain migration (one env var: `NEXT_PUBLIC_SITE_URL`), Search Console, Bing, GBP, citations, links.
 - Waiting on owner: legal text, address, prices/dates, reviews, FAQ copy, loader design call, page sign-off, domain + Google account.
+
+## Image loading on Wasmer
+
+- Wasmer instance ran out of memory in `/_next/image`; set `DISABLE_IMAGE_OPT=true` there.
+- With it on, images come from pre-built WebP in `public/_img` (`lib/image-loader.ts`). After changing a photo run `node scripts/gen-responsive.js`.
+- Originals recompressed (max 1600px, q70). Hero entrance moved to CSS.
+- Open: the loading screen is the main remaining first-visit delay (owner decision).
